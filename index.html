@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER_SECURITY // TERMINAL_ALPHA</title>
+    <style>
+        /* 1. БАЗОВАЯ КОНФИГУРАЦИЯ СИСТЕМЫ И ЭКРАНА */
+        html, body {
+            background-color: #010000;
+            color: #ff1a1a;
+            font-family: 'Consolas', 'Courier New', monospace;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1200px;
+            box-sizing: border-box;
+        }
+
+        /* ЭФФЕКТ СТАТИЧЕСКИХ ПОМЕХ МОНИТОРА (СКАНЛАЙНЫ) */
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(15, 5, 5, 0) 50%, rgba(0, 0, 0, 0.4) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
+            z-index: 20;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        /* 2. БОКОВЫЕ ПУЛЬСИРУЮЩИЕ И ЛАЗЕРНЫЕ ЛИНИИ */
+        .cyber-line {
+            position: absolute;
+            background: linear-gradient(to bottom, transparent, #ff0000, #ff5555, #ff0000, transparent);
+            width: 3px;
+            height: 100%;
+            z-index: 10;
+            box-shadow: 0 0 15px #ff0000, 0 0 30px #800000;
+        }
+
+        .line-left {
+            left: 20px;
+            animation: sidePulseLeft 5s infinite ease-in-out;
+        }
+
+        .line-right {
+            right: 20px;
+            animation: sidePulseRight 4s infinite ease-in-out 1s;
+        }
+
+        .laser-scanner {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff0000, #ffffff, #ff0000, transparent);
+            box-shadow: 0 0 12px #ff1a1a, 0 0 25px #ff0000;
+            z-index: 15;
+            pointer-events: none;
+            opacity: 0.7;
+            animation: laserScan 6s infinite linear;
+        }
+
+        /* 3. ЦЕНТРАЛЬНЫЙ ТЕРМИНАЛЬНЫЙ БЛОК */
+        .terminal-mainframe {
+            max-width: 620px;
+            width: 90%;
+            border: 1px solid #400505;
+            padding: 50px 40px;
+            background: radial-gradient(circle, #0d0101 0%, #030000 100%);
+            position: relative;
+            border-radius: 6px;
+            box-sizing: border-box;
+            z-index: 5;
+            transform: rotateX(3deg) rotateY(-1deg);
+            animation: mainframeGlitchPulse 4s infinite ease-in-out;
+        }
+
+        .corner {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border: 2px solid #ff1a1a;
+            z-index: 6;
+        }
+        .top-left     { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+        .top-right    { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+        .bottom-left  { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+        .bottom-right { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+        /* ИНДИКАТОР АКТИВНОСТИ ИНТЕРПОЛА */
+        .status-badge {
+            display: inline-block;
+            background-color: #1a0202;
+            padding: 5px 12px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            border-radius: 3px;
+            margin-bottom: 25px;
+            border: 1px solid #600a0a;
+            text-transform: uppercase;
+            animation: flashStatusBadge 2s infinite steps(2);
+        }
+
+        h1 {
+            font-size: 19px;
+            letter-spacing: 4px;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: #ff3333;
+            text-align: center;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 33, 33, 0.7);
+        }
+
+        p {
+            color: #e0e0e0;
+            font-size: 13.5px;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 35px;
+            letter-spacing: 0.5px;
+        }
+
+        .user-highlight {
+            color: #ffffff;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff2222, #8a0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+
+        /* МГНОВЕННАЯ БЕГУЩАЯ СТРОКА ВНИЗУ ТЕКСТА */
+        .terminal-ticker {
+            font-size: 10.5px;
+            color: #ff1a1a;
+            border-top: 1px dashed #440a0a;
+            padding-top: 20px;
+            text-align: left;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .ticker-wrapper {
+            display: inline-block;
+            padding-left: 100%;
+            animation: horizontalTicker 15s linear infinite;
+        }
+
+        /* ==================== КАДРЫ АНИМАЦИЙ ==================== */
+        @keyframes sidePulseLeft {
+            0%, 100% { transform: scaleX(1); box-shadow: 0 0 15px #ff0000, 0 0 30px #800000; opacity: 0.8; }
+            50% { transform: scaleX(2.5); box-shadow: 0 0 30px #ff3333, 0 0 60px #ff0000; opacity: 1; }
+        }
+
+        @keyframes sidePulseRight {
+            0%, 100% { transform: scaleX(2.5); box-shadow: 0 0 30px #ff3333, 0 0 60px #ff0000; opacity: 1; }
+            50% { transform: scaleX(1); box-shadow: 0 0 15px #ff0000, 0 0 30px #800000; opacity: 0.6; }
+        }
+
+        @keyframes laserScan {
+            0% { top: -5%; }
+            100% { top: 105%; }
+        }
+
+        @keyframes mainframeGlitchPulse {
+            0%, 100% { box-shadow: 0 0 35px rgba(128, 0, 0, 0.3); border-color: #400505; transform: rotateX(3deg) rotateY(-1deg) scale(1); }
+            45% { box-shadow: 0 0 50px rgba(255, 26, 26, 0.45); border-color: #880a0a; transform: rotateX(3deg) rotateY(-1deg) translateY(1px); }
+            48% { border-color: #ff1a1a; transform: rotateX(3deg) rotateY(-1deg) skewX(0.8deg) scale(1.005); }
+            50% { border-color: #400505; transform: rotateX(3deg) rotateY(-1deg) skewX(-0.5deg); }
+            54% { border-color: #880a0a; transform: rotateX(3deg) rotateY(-1deg) translateY(-1px); }
+        }
+
+        @keyframes flashStatusBadge {
+            0% { opacity: 1; border-color: #600a0a; color: #ff1a1a; }
+            100% { opacity: 0.5; border-color: #cc1a1a; color: #ffffff; text-shadow: 0 0 5px #ff0000; }
+        }
+
+        @keyframes horizontalTicker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cyber-line line-left"></div>
+    <div class="cyber-line line-right"></div>
+
+    <div class="laser-scanner"></div>
+
+    <div class="terminal-mainframe">
+        <div class="corner top-left"></div>
+        <div class="corner top-right"></div>
+        <div class="corner bottom-left"></div>
+        <div class="corner bottom-right"></div>
+
+        <div class="status-badge">INTERPOL // PROTOCOL_ACTIVE</div>
+        
+        <h1>ОТДЕЛ КИБЕРБЕЗОПАСНОСТИ</h1>
+        
+        <p>
+            ВНИМАНИЕ: Настоящий защищенный шлюз авторизации ограничил доступ к запрашиваемым данным. 
+            Цифровой профиль и связанные с ним идентификаторы пользователя <span class="user-highlight">@The_nesquiks</span> находятся под защитой международных регламентов информационной безопасности. 
+            Любые автоматизированные попытки сбора метаданных, сканирования пакетов или подмены сессионных токенов фиксируются удаленными системами аудита. Все действия с данными данного пользователя находятся под строгим присмотром Отдела Кибербезопасности.
+        </p>
+        
+        <div class="terminal-ticker">
+            <span class="ticker-wrapper">
+                [SYS_LOG]: DISCONNECT_SIGNAL_SENT // IP_LOGGED // ADDR_VERIFIED // SECURE_PORT_CLOSED // ID: #9811-RECON // BOUND_UK_SERVER // TERMINAL_HALT // REJECT_UNAUTHORIZED_PAYLOAD // TRACKING_INITIALIZED...
+            </span>
+        </div>
+    </div>
+
+</body>
+</html>
